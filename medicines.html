@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicines & Healthcare Products | CityCare Medical Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .page-banner {
+            background: linear-gradient(120deg, #102d25, #198754);
+            padding: 75px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-banner p {
+            color: #e4f5eb;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .medicine-section {
+            padding: 65px 0;
+            background: #f8faf9;
+        }
+
+        .medicine-search {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.05);
+            margin-bottom: 35px;
+        }
+
+        .medicine-search .form-control,
+        .medicine-search .form-select {
+            min-height: 48px;
+            border-radius: 8px;
+        }
+
+        .medicine-search .form-control:focus,
+        .medicine-search .form-select:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 .2rem rgba(25,135,84,.12);
+        }
+
+        .medicine-card {
+            background: white;
+            border: 1px solid #e9efeb;
+            border-radius: 13px;
+            overflow: hidden;
+            height: 100%;
+            transition: .3s ease;
+        }
+
+        .medicine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.08);
+        }
+
+        .medicine-image {
+            height: 190px;
+            background: #eef6f1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .medicine-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .medicine-card:hover .medicine-image img {
+            transform: scale(1.05);
+        }
+
+        .medicine-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 30px;
+        }
+
+        .tag-otc {
+            background: #d9f5e5;
+            color: #137342;
+        }
+
+        .tag-prescription {
+            background: #fff0d6;
+            color: #956000;
+        }
+
+        .medicine-content {
+            padding: 20px;
+        }
+
+        .medicine-category {
+            color: #198754;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .medicine-content h5 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #172b3c;
+            margin: 8px 0;
+        }
+
+        .medicine-content p {
+            color: #687780;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .manufacturer {
+            font-size: 12px;
+            color: #78858b;
+            margin-bottom: 15px;
+        }
+
+        .medicine-note {
+            background: #eaf5ee;
+            border-left: 4px solid #198754;
+            padding: 18px 20px;
+            border-radius: 8px;
+            color: #365b46;
+            font-size: 14px;
+            margin-top: 35px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 45px 15px;
+            color: #687780;
+        }
+
+        .no-results i {
+            font-size: 38px;
+            color: #198754;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 576px) {
+            .page-banner {
+                padding: 55px 15px;
+            }
+
+            .medicine-section {
+                padding: 45px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span><i class="fa-solid fa-location-dot me-2"></i>Gomti Nagar, Lucknow, Uttar Pradesh</span>
+            <span><i class="fa-solid fa-clock me-2"></i>Open: 9:00 AM - 10:00 PM</span>
+            <span><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fa-solid fa-house-medical text-success me-2"></i>
+                CityCare <span class="text-success">Medical Store</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="medicines.html">Medicines</a></li>
+                    <li class="nav-item"><a class="nav-link" href="license.html">Drug License</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pharmacist.html">Pharmacist</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-success px-3 ms-lg-2" href="contact.html">Get In Touch</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Medicines & Healthcare Products</h1>
+            <p>
+                Explore our sample medicine and healthcare product catalogue.
+                Contact our store to verify product details and availability.
+            </p>
+        </div>
+    </section>
+
+    <!-- Medicines Section -->
+    <section class="medicine-section">
+        <div class="container">
+
+            <div class="text-center mb-4">
+                <span class="text-success fw-bold">OUR PRODUCT CATALOGUE</span>
+                <h2 class="fw-bold mt-2">Explore Our Products</h2>
+                <p class="text-secondary">Search and filter the catalogue by product name or category.</p>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="medicine-search">
+                <div class="row g-3">
+                    <div class="col-lg-8">
+                        <label class="form-label fw-semibold">Search Products</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="fa-solid fa-magnifying-glass text-success"></i>
+                            </span>
+                            <input type="text" id="medicineSearch" class="form-control"
+                                placeholder="Search by product name or manufacturer...">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <label class="form-label fw-semibold">Select Category</label>
+                        <select class="form-select" id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="general">General Healthcare</option>
+                            <option value="personal">Personal Care</option>
+                            <option value="firstaid">First Aid</option>
+                            <option value="wellness">Wellness</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Cards -->
+            <div class="row g-4" id="medicineList">
+
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6 medicine-item" data-category="general">
+                    <div class="medicine-card">
+                        <div class="medicine-image">
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=85"
+                                alt="Healthcare product packaging">
+                            <span class="medicine-tag tag-otc">OTC CATEGORY</span>
+                        </div>
+                        <div class="medicine-content">
+                            <span class="medicine-category">General Healthcare</span>
+                            <h5>General Wellness Products</h5>
+                            <p>Illustrative category for general wellness and everyday healthcare products.</p>
+                            <div class="manufacturer"><i class="fa-solid fa-building me-1"></i> Brand details to be verified</div>
+                            <a href="contact.html" class="btn btn-outline-success w-100">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6 medicine-item" data-category="personal">
+                    <div class="medicine-card">
+                        <div class="medicine-image">
+                            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85"
+                                alt="Personal care products">
+                            <span class="medicine-tag tag-otc">OTC CATEGORY</span>
+                        </div>
+                        <div class="medicine-content">
+                            <span class="medicine-category">Personal Care</span>
+                            <h5>Personal Care Essentials</h5>
+                            <p>Sample listing for hygiene, skin care and daily personal care essentials.</p>
+                            <div class="manufacturer"><i class="fa-solid fa-building me-1"></i> Brand details to be verified</div>
+                            <a href="contact.html" class="btn btn-outline-success w-100">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6 medicine-item" data-category="firstaid">
+                    <div class="medicine-card">
+                        <div class="medicine-image">
+                            <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=800&q=85"
+                                alt="First aid healthcare supplies">
+                            <span class="medicine-tag tag-otc">OTC CATEGORY</span>
+                        </div>
+                        <div class="medicine-content">
+                            <span class="medicine-category">First Aid</span>
+                            <h5>First Aid Essentials</h5>
+                            <p>Sample listing for bandages, dressing materials and basic first aid supplies.</p>
+                            <div class="manufacturer"><i class="fa-solid fa-building me-1"></i> Brand details to be verified</div>
+                            <a href="contact.html" class="btn btn-outline-success w-100">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6 medicine-item" data-category="wellness">
+                    <div class="medicine-card">
+                        <div class="medicine-image">
+                            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=800&q=85"
+                                alt="Wellness and healthcare products">
+                            <span class="medicine-tag tag-otc">OTC CATEGORY</span>
+                        </div>
+                        <div class="medicine-content">
+                            <span class="medicine-category">Wellness</span>
+                            <h5>Daily Wellness Range</h5>
+                            <p>Illustrative category for wellness products. Check labels and suitability with a professional.</p>
+                            <div class="manufacturer"><i class="fa-solid fa-building me-1"></i> Brand details to be verified</div>
+                            <a href="contact.html" class="btn btn-outline-success w-100">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6 medicine-item" data-category="firstaid">
+                    <div class="medicine-card">
+                        <div class="medicine-image">
+                            <img src="https://images.unsplash.com/photo-1584744982491-665216d95f8b?auto=format&fit=crop&w=800&q=85"
+                                alt="Medical supplies">
+                            <span class="medicine-tag tag-otc">OTC CATEGORY</span>
+                        </div>
+                        <div class="medicine-content">
+                            <span class="medicine-category">First Aid</span>
+                            <h5>Medical Care Supplies</h5>
+                            <p>Sample listing for basic medical care and dressing supplies.</p>
+                            <div class="manufacturer"><i class="fa-solid fa-building me-1"></i> Brand details to be verified</div>
+                            <a href="contact.html" class="btn btn-outline-success w-100">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6 medicine-item" data-category="personal">
+                    <div class="medicine-card">
+                        <div class="medicine-image">
+                            <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=85"
+                                alt="Personal hygiene products">
+                            <span class="medicine-tag tag-otc">OTC CATEGORY</span>
+                        </div>
+                        <div class="medicine-content">
+                            <span class="medicine-category">Personal Care</span>
+                            <h5>Hygiene & Care Products</h5>
+                            <p>Illustrative listing for everyday hygiene and personal care essentials.</p>
+                            <div class="manufacturer"><i class="fa-solid fa-building me-1"></i> Brand details to be verified</div>
+                            <a href="contact.html" class="btn btn-outline-success w-100">Enquire Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" id="noResults">
+                <i class="fa-solid fa-box-open d-block"></i>
+                <h5>No Products Found</h5>
+                <p>Try another product name or select a different category.</p>
+            </div>
+
+            <!-- Important Note -->
+            <div class="medicine-note">
+                <strong><i class="fa-solid fa-circle-info me-2"></i>Important Information</strong>
+                <p class="mb-0 mt-2">
+                    This is a demonstration catalogue. Product names, images and categories are illustrative.
+                    Actual stock, manufacturer, pricing and prescription status must be confirmed with the store.
+                    Prescription medicines are supplied only against a valid prescription where legally required.
+                    Please consult a qualified healthcare professional before using medicines.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-5 bg-white text-center">
+        <div class="container">
+            <h2 class="fw-bold">Need Help Finding a Product?</h2>
+            <p class="text-secondary mt-2">Contact CityCare Medical Store for product-related enquiries.</p>
+            <a href="contact.html" class="btn btn-success px-4 py-2 mt-2">
+                Contact Our Store <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4><i class="fa-solid fa-house-medical me-2"></i>CityCare Medical Store</h4>
+                    <p>Your neighbourhood healthcare partner in Gomti Nagar, Lucknow.</p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="medicines.html">Medicines</a></li>
+                        <li><a href="license.html">Drug License</a></li>
+                        <li><a href="pharmacist.html">Pharmacist</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>Contact Information</h5>
+                    <p><i class="fa-solid fa-location-dot me-2"></i>Gomti Nagar, Lucknow</p>
+                    <p><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i>info@citycare-demo.in</p>
+                </div>
+            </div>
+
+            <hr>
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <p class="mb-0">© <span id="currentYear"></span> CityCare Medical Store. All rights reserved.</p>
+                <a href="admin/login.html">Admin Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Medicine Search and Category Filter -->
+    <script>
+        const searchInput = document.getElementById("medicineSearch");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const medicineItems = document.querySelectorAll(".medicine-item");
+        const noResults = document.getElementById("noResults");
+
+        function filterMedicines() {
+            const searchText = searchInput.value.toLowerCase().trim();
+            const selectedCategory = categoryFilter.value;
+
+            let visibleCount = 0;
+
+            medicineItems.forEach(function(item) {
+                const text = item.innerText.toLowerCase();
+                const category = item.dataset.category;
+
+                const matchesSearch = text.includes(searchText);
+                const matchesCategory = selectedCategory === "all" || category === selectedCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    item.style.display = "";
+                    visibleCount++;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? "block" : "none";
+        }
+
+        searchInput.addEventListener("input", filterMedicines);
+        categoryFilter.addEventListener("change", filterMedicines);
+    </script>
+
+</body>
+</html>

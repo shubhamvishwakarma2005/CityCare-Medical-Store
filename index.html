@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CityCare Medical Store | Your Health, Our Priority</title>
+
+    <meta name="description" content="CityCare Medical Store, Gomti Nagar Lucknow. Quality medicines, trusted pharmacy services and professional guidance.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Top Bar Admin Login Styling -->
+    <style>
+        .top-bar .admin-login-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-left: 20px;
+            color: inherit;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .top-bar .admin-login-link:hover {
+            color: #65C997;
+        }
+
+        @media (max-width: 576px) {
+            .top-bar .container {
+                gap: 8px;
+            }
+
+            .top-bar .admin-login-link {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Top Information Bar -->
+<div class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+
+        <div>
+            <span>
+                <i class="fa-solid fa-location-dot"></i>
+                Gomti Nagar, Lucknow
+            </span>
+
+            <span class="ms-3">
+                <i class="fa-solid fa-clock"></i>
+                9:00 AM - 10:00 PM
+            </span>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-2">
+
+            <a href="tel:+919876543210">
+                <i class="fa-solid fa-phone"></i>
+                +91 98765 43210
+            </a>
+
+            <a href="admin/login.html" class="admin-login-link">
+                <i class="fa-solid fa-user-shield"></i>
+                Admin Login
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg main-navbar sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">
+            <span class="brand-icon">
+                <i class="fa-solid fa-house-medical"></i>
+            </span>
+            <span>
+                <strong>CityCare</strong>
+                <small>MEDICAL STORE</small>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="medicines.html">Medicines</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="license.html">Drug License</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pharmacist.html">Pharmacist</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+
+                <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                    <a href="contact.html" class="btn btn-contact">
+                        Get In Touch <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 hero-content">
+
+                <span class="section-tag">
+                    <i class="fa-solid fa-heart-pulse me-2"></i>
+                    YOUR TRUSTED HEALTHCARE PARTNER
+                </span>
+
+                <h1>
+                    Your Health Is Our
+                    <span>First Priority.</span>
+                </h1>
+
+                <p>
+                    At CityCare Medical Store, we believe that good health
+                    begins with trusted medicines, genuine care and the
+                    right guidance.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="medicines.html" class="btn btn-primary-custom">
+                        Explore Medicines
+                        <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="contact.html" class="btn btn-outline-custom">
+                        Contact Us
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Quality Medicines
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-circle-check"></i>
+                        Professional Guidance
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-image-wrapper">
+
+                    <img
+                        src="assets/images/CityCare_store_image_f302d2f0.png"
+                        alt="Medical store and pharmacy products"
+                        class="hero-image">
+
+                    <!-- <img src="assets/images/CityCare_store_image_f302d2f0.png" alt=""> -->
+
+                    <div class="hero-image-label">
+                        <div class="label-icon">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <div>
+                            <strong>Care You Can Trust</strong>
+                            <small>Serving our community with care</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Quick Information -->
+<section class="quick-info-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="quick-info-item">
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-prescription-bottle-medical"></i>
+                    </div>
+                    <div>
+                        <h5>Quality Medicines</h5>
+                        <p>Medicines from trusted sources</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="quick-info-item">
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div>
+                        <h5>Pharmacist Guidance</h5>
+                        <p>Professional pharmacy support</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="quick-info-item">
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <h5>Daily Availability</h5>
+                        <p>Open every day, 9 AM - 10 PM</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- About Section -->
+<section class="about-section section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="about-image-wrapper">
+                    <img
+                        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85"
+                        alt="Healthcare professional"
+                        class="about-image"
+                    >
+
+                    <div class="about-experience">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <strong>Care First</strong>
+                        <small>Customer focused service</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="section-tag">ABOUT OUR STORE</span>
+
+                <h2 class="section-heading">
+                    Healthcare With
+                    <span>Trust & Responsibility</span>
+                </h2>
+
+                <p class="section-description">
+                    CityCare Medical Store is committed to providing
+                    quality healthcare products and responsible pharmacy
+                    services to the people of Gomti Nagar, Lucknow.
+                </p>
+
+                <p class="section-description">
+                    Our focus is on genuine medicines, proper storage,
+                    customer care and professional guidance. We aim to
+                    make your everyday healthcare needs easier and more
+                    accessible.
+                </p>
+
+                <div class="about-points">
+                    <div><i class="fa-solid fa-check"></i> Genuine medicine sourcing</div>
+                    <div><i class="fa-solid fa-check"></i> Responsible pharmacy practices</div>
+                    <div><i class="fa-solid fa-check"></i> Customer-first approach</div>
+                </div>
+
+                <a href="about.html" class="btn btn-primary-custom mt-4">
+                    Know More About Us
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Owner Introduction Video -->
+<section class="owner-section section-padding">
+    <div class="container">
+
+        <div class="text-center section-header">
+            <span class="section-tag">MEET OUR OWNER</span>
+            <h2 class="section-heading">
+                A Personal Message From
+                <span>Our Store Owner</span>
+            </h2>
+            <p class="section-description">
+                Get to know our store, our values and our commitment
+                to serving your healthcare needs.
+            </p>
+        </div>
+
+        <div class="owner-video-wrapper">
+
+            <video autoplay muted loop playsinline controls>
+                <source src="./assets/images/videos/Medical_store_video_generation_p…_7f7f1370_1080p.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
+
+        </div>
+
+        <p class="video-note">
+            <i class="fa-solid fa-circle-info me-1"></i>
+            Owner introduction video will be added here.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- Services -->
+<section class="services-section section-padding">
+    <div class="container">
+
+        <div class="text-center section-header">
+            <span class="section-tag">WHAT WE OFFER</span>
+            <h2 class="section-heading">
+                Our Healthcare <span>Services</span>
+            </h2>
+            <p class="section-description">
+                Everyday healthcare essentials with reliable service
+                and responsible support.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=85" alt="Medicines">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-pills"></i>
+                        </div>
+                        <h4>Prescription Medicines</h4>
+                        <p>Prescription medicines handled responsibly, subject to valid prescriptions where required.</p>
+                        <a href="medicines.html">Explore Medicines <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=700&q=85" alt="Healthcare products">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-kit-medical"></i>
+                        </div>
+                        <h4>Healthcare Essentials</h4>
+                        <p>Daily healthcare essentials and personal care products for your family.</p>
+                        <a href="medicines.html">View Products <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=700&q=85" alt="Pharmacist consultation">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h4>Pharmacy Guidance</h4>
+                        <p>Get assistance with medicine availability and responsible usage information.</p>
+                        <a href="pharmacist.html">Meet Pharmacist <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Medicine Categories -->
+<section class="categories-section section-padding">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+            <div>
+                <span class="section-tag">OUR PRODUCT RANGE</span>
+                <h2 class="section-heading mb-0">
+                    Healthcare <span>Categories</span>
+                </h2>
+            </div>
+
+            <a href="medicines.html" class="view-all-link">
+                View All <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1550572017-edd951b55104?auto=format&fit=crop&w=600&q=80" alt="Tablets and medicines">
+                    <div>
+                        <h5>Medicines</h5>
+                        <p>Everyday healthcare needs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" alt="Personal care">
+                    <div>
+                        <h5>Personal Care</h5>
+                        <p>Daily care essentials</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80" alt="Medical supplies">
+                    <div>
+                        <h5>Medical Supplies</h5>
+                        <p>Essential medical products</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Healthcare">
+                    <div>
+                        <h5>Healthcare</h5>
+                        <p>Health and wellness products</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Pharmacist Section -->
+<section class="pharmacist-section section-padding">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-5">
+                <img
+                    src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=85"
+                    alt="Pharmacy professional"
+                    class="pharmacist-image">
+            </div>
+
+            <div class="col-lg-7">
+
+                <span class="section-tag">OUR PHARMACY PROFESSIONAL</span>
+
+                <h2 class="section-heading">
+                    Responsible Guidance,
+                    <span>Better Care</span>
+                </h2>
+
+                <p class="section-description">
+                    Our pharmacy operations are supported by a qualified
+                    pharmacist, with an emphasis on responsible dispensing,
+                    proper medicine handling and customer guidance.
+                </p>
+
+                <div class="pharmacist-details">
+                    <h4>Amit Sharma</h4>
+                    <p>Pharmacist</p>
+                    <span><i class="fa-solid fa-user-shield me-2"></i> Professional pharmacy support</span>
+                </div>
+
+                <a href="pharmacist.html" class="btn btn-primary-custom mt-4">
+                    Know More
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Gallery -->
+<section class="gallery-section section-padding">
+    <div class="container">
+
+        <div class="text-center section-header">
+            <span class="section-tag">OUR STORE</span>
+            <h2 class="section-heading">
+                A Look Inside <span>CityCare</span>
+            </h2>
+            <p class="section-description">
+                A glimpse of our pharmacy environment and healthcare products.
+            </p>
+        </div>
+
+        <div class="row g-3 gallery-grid">
+
+            <div class="col-md-6">
+                <img src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1000&q=85" alt="Pharmacy shelves">
+            </div>
+
+            <div class="col-6 col-md-3">
+                <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=700&q=85" alt="Medicine products">
+            </div>
+
+            <div class="col-6 col-md-3">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=85" alt="Pharmacy medicines">
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Contact CTA -->
+<section class="contact-cta">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+                <h2>Need Assistance With Your Healthcare Needs?</h2>
+                <p>Visit CityCare Medical Store or get in touch with our team.</p>
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+                <a href="contact.html" class="btn btn-light-custom">
+                    Contact Our Store
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-4">
+                <a class="footer-brand" href="index.html">
+                    <i class="fa-solid fa-house-medical"></i>
+                    CityCare Medical Store
+                </a>
+
+                <p class="footer-description">
+                    Your trusted healthcare partner in Gomti Nagar,
+                    Lucknow. Committed to quality, care and responsible
+                    pharmacy services.
+                </p>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="medicines.html">Medicines</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h5>Information</h5>
+                <ul>
+                    <li><a href="license.html">Drug License</a></li>
+                    <li><a href="pharmacist.html">Pharmacist</a></li>
+                    <li><a href="about.html">Our Store</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4">
+                <h5>Contact Information</h5>
+
+                <p><i class="fa-solid fa-location-dot"></i> Gomti Nagar, Lucknow, Uttar Pradesh</p>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> info@citycare-demo.in</p>
+                <p><i class="fa-solid fa-clock"></i> 9:00 AM - 10:00 PM</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> CityCare Medical Store. All Rights Reserved.</p>
+            <p>Designed for better healthcare access.</p>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script src="js/main.js"></script>
+
+</body>
+</html>

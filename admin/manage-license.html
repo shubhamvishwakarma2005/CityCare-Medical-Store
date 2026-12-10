@@ -1,0 +1,1220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Details | CityCare Medical Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background: #f3f8f5;
+            color: #172b3c;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR - DASHBOARD STYLE */
+
+        .sidebar {
+            width: 235px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #172b3c;
+            color: white;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: .3s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 5px 8px 22px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+            color: #fff;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            background: #fff;
+            color: #198754;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .brand h4 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 9px;
+            color: #b9d9c7;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        .menu-heading {
+            color: #8fa3b4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            margin: 23px 10px 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 7px;
+            color: #cbd5df;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .sidebar-menu a i {
+            width: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #198754;
+            color: #fff;
+        }
+
+        /* LOGOUT - EXACT DASHBOARD STYLE */
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 13px;
+        }
+
+        .sidebar-bottom a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 7px;
+            color: whitesmoke;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            background-color: #DC3545;
+            transition: .25s;
+        }
+
+        .sidebar-bottom a i {
+            width: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .sidebar-bottom a:hover {
+            background: #bb2d3b;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 235px;
+            min-height: 100vh;
+        }
+
+        /* HEADER - EXACT DASHBOARD STYLE */
+
+        .top-header {
+            height: 65px;
+            background: white;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(23,43,60,.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle {
+            border: none;
+            background: transparent;
+            color: #172b3c;
+            font-size: 19px;
+            display: none;
+            cursor: pointer;
+        }
+
+        .header-left h5 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .header-left p {
+            color: #89968f;
+            font-size: 10px;
+            margin: 2px 0 0;
+            line-height: 1.3;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .admin-avatar {
+            width: 35px;
+            height: 35px;
+            min-width: 35px;
+            background: #dff4e7;
+            color: #198754;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+        }
+
+        .admin-info strong {
+            display: block;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .admin-info small {
+            display: block;
+            color: #89968f;
+            font-size: 10px;
+            line-height: 1.3;
+        }
+
+        .header-logout {
+            background: #DC3545;
+            border: none;
+            color: whitesmoke;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .header-logout:hover {
+            background: #bb2d3b;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            padding: 23px 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0 0 5px;
+            line-height: 1.3;
+        }
+
+        .page-heading p {
+            color: #718096;
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .breadcrumb-text {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .breadcrumb-text span {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        /* NOTICE */
+
+        .demo-note {
+            background: #fff8e6;
+            border: 1px solid #f4dfaa;
+            color: #856404;
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        /* CONTENT CARDS */
+
+        .content-card {
+            background: #fff;
+            border-radius: 11px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.035);
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            font-size: 17px;
+            font-weight: 800;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #edf0f2;
+            line-height: 1.4;
+        }
+
+        .section-heading i {
+            color: #198754;
+            margin-right: 8px;
+        }
+
+        /* FORM */
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 44px;
+            border: 1px solid #dfe5e9;
+            border-radius: 7px;
+            font-size: 13px;
+            padding: 10px 13px;
+        }
+
+        textarea.form-control {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 3px rgba(25,135,84,.10);
+        }
+
+        .form-text {
+            font-size: 11px;
+            color: #87939e;
+        }
+
+        /* DOCUMENT UPLOAD */
+
+        .upload-area {
+            border: 2px dashed #cbd5df;
+            background: #f8faf9;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .upload-area:hover {
+            border-color: #198754;
+            background: #f0f8f3;
+        }
+
+        .upload-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 12px;
+            background: #e8f5ee;
+            color: #198754;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .upload-area h6 {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .upload-area p {
+            font-size: 11px;
+            color: #87939e;
+            margin-bottom: 12px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 9px 16px;
+            background: #198754;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .upload-btn:hover {
+            background: #146c43;
+        }
+
+        .file-info {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background: #e8f5ee;
+            border-radius: 7px;
+            text-align: left;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .file-info.show {
+            display: flex;
+        }
+
+        .file-name {
+            font-size: 12px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .file-remove {
+            border: none;
+            background: #f8d7da;
+            color: #dc3545;
+            border-radius: 5px;
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        /* DOCUMENT PREVIEW */
+
+        .document-preview {
+            min-height: 190px;
+            border: 1px solid #edf0f2;
+            background: #f8faf9;
+            border-radius: 9px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .document-preview i {
+            font-size: 42px;
+            color: #198754;
+            margin-bottom: 12px;
+        }
+
+        .document-preview p {
+            font-size: 12px;
+            color: #718096;
+            margin: 0;
+        }
+
+        .document-preview img {
+            max-width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+        }
+
+        .document-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .document-actions a,
+        .document-actions button {
+            font-size: 11px;
+            padding: 7px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-view {
+            background: #e8f5ee;
+            color: #198754;
+        }
+
+        /* SAVE BUTTONS */
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-save {
+            background: #198754;
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-save:hover {
+            background: #146c43;
+            color: #fff;
+        }
+
+        .btn-reset {
+            background: #e9eef1;
+            color: #172b3c;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-reset:hover {
+            background: #dce3e8;
+        }
+
+        .verification-note {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .sidebar {
+                left: -235px;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .top-header {
+                padding: 0 13px;
+            }
+
+            .header-left h5 {
+                font-size: 14px;
+            }
+
+            .admin-info div:last-child {
+                display: none;
+            }
+
+            .header-logout {
+                padding: 7px 9px;
+            }
+
+            .page-content {
+                padding: 17px 13px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+
+            .page-heading h2 {
+                font-size: 20px;
+            }
+
+            .breadcrumb-text {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-house-medical"></i>
+            </div>
+
+            <div>
+                <h4>CityCare</h4>
+                <span>MEDICAL STORE</span>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="store-profile.html">
+                    <i class="fa-solid fa-store"></i>
+                    Store Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="manage-medicines.html">
+                    <i class="fa-solid fa-pills"></i>
+                    Manage Medicines
+                </a>
+            </li>
+
+            <li>
+                <a href="manage-license.html" class="active">
+                    <i class="fa-solid fa-file-medical"></i>
+                    License Details
+                </a>
+            </li>
+
+            <li>
+                <a href="manage-pharmacist.html">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    Pharmacist Details
+                </a>
+            </li>
+
+            <li>
+                <a href="stock-updates.html">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Stock Updates
+                </a>
+            </li>
+
+            <li>
+                <a href="qr-generator.html">
+                    <i class="fa-solid fa-qrcode"></i>
+                    QR Code Generator
+                </a>
+            </li>
+        </ul>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="change-password.html">
+                    <i class="fa-solid fa-key"></i>
+                    Change Password
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <a href="#" id="sidebarLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h5>Manage License</h5>
+                    <p>CityCare Medical Store Management Panel</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+
+                <div class="admin-info">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Super Admin</small>
+                    </div>
+                </div>
+
+                <button class="header-logout" id="headerLogout">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>License Details</h2>
+                    <p>Manage store registration and license information</p>
+                </div>
+
+                <div class="breadcrumb-text">
+                    Dashboard / <span>License Details</span>
+                </div>
+            </div>
+
+            <div class="demo-note">
+                <i class="fa-solid fa-circle-info me-1"></i>
+                <strong>Demo Mode:</strong>
+                Is page ka data browser ke local storage mein save hoga.
+                Demo registration details aur uploaded documents official
+                license ya regulatory approval ka proof nahi hain.
+            </div>
+
+            <form id="licenseForm">
+
+                <!-- LICENSE INFORMATION -->
+
+                <div class="content-card">
+
+                    <h5 class="section-heading">
+                        <i class="fa-solid fa-file-medical"></i>
+                        License / Registration Information
+                    </h5>
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <label class="form-label">License / Registration Number</label>
+                            <input type="text" class="form-control" id="licenseNumber"
+                                   placeholder="Enter actual license number">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">License Holder Name</label>
+                            <input type="text" class="form-control" id="licenseHolder"
+                                   placeholder="Enter license holder name">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">License Type</label>
+                            <select class="form-select" id="licenseType">
+                                <option value="">Select License Type</option>
+                                <option value="Retail Drug License">Retail Drug License</option>
+                                <option value="Wholesale Drug License">Wholesale Drug License</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Issuing Authority</label>
+                            <input type="text" class="form-control" id="issuingAuthority"
+                                   placeholder="Enter issuing authority">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Issue Date</label>
+                            <input type="date" class="form-control" id="issueDate">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="date" class="form-control" id="expiryDate">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">License Holder Contact Number</label>
+                            <input type="tel" class="form-control" id="holderContact"
+                                   maxlength="10" pattern="[0-9]{10}"
+                                   placeholder="10-digit mobile number">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">License Status</label>
+                            <select class="form-select" id="licenseStatus">
+                                <option value="Not Verified">Not Verified</option>
+                                <option value="Active">Active (Verified by Admin)</option>
+                                <option value="Expired">Expired</option>
+                                <option value="Under Renewal">Under Renewal</option>
+                            </select>
+
+                            <div class="form-text">
+                                Status is a manual demo label, not an official verification.
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Additional Notes</label>
+                            <textarea class="form-control" id="licenseNotes"
+                                      placeholder="Enter any additional information..."></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- DOCUMENT UPLOAD -->
+
+                <div class="content-card">
+
+                    <h5 class="section-heading">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        License Document
+                    </h5>
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-7">
+
+                            <div class="upload-area">
+
+                                <div class="upload-icon">
+                                    <i class="fa-solid fa-file-arrow-up"></i>
+                                </div>
+
+                                <h6>Upload License Document</h6>
+
+                                <p>Choose a PDF, JPG, PNG or WEBP file (maximum 1 MB).</p>
+
+                                <label for="licenseDocument" class="upload-btn">
+                                    <i class="fa-solid fa-folder-open me-1"></i>
+                                    Choose Document
+                                </label>
+
+                                <input type="file" id="licenseDocument"
+                                       accept=".pdf,.jpg,.jpeg,.png,.webp"
+                                       hidden>
+
+                                <div class="file-info" id="fileInfo">
+                                    <div>
+                                        <i class="fa-solid fa-file-lines text-success me-2"></i>
+                                        <span class="file-name" id="fileName">Document</span>
+                                    </div>
+
+                                    <button type="button" class="file-remove"
+                                            id="removeDocumentBtn">
+                                        <i class="fa-solid fa-times"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <p class="verification-note">
+                                Upload only documents you are authorized to store.
+                                Do not upload sensitive personal documents into this demo website.
+                            </p>
+
+                        </div>
+
+                        <div class="col-lg-5">
+
+                            <label class="form-label">Document Preview</label>
+
+                            <div class="document-preview" id="documentPreview">
+                                <i class="fa-solid fa-file-circle-question"></i>
+                                <p>No document selected</p>
+                            </div>
+
+                            <div class="document-actions" id="documentActions"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions">
+
+                    <button type="reset" class="btn-reset">
+                        <i class="fa-solid fa-rotate-left me-1"></i>
+                        Reset
+                    </button>
+
+                    <button type="submit" class="btn-save">
+                        <i class="fa-solid fa-floppy-disk me-1"></i>
+                        Save License Details
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const STORAGE_KEY = "citycareLicenseDetails";
+
+        const defaultData = {
+            licenseNumber: "DEMO-UP-2026-001",
+            licenseHolder: "Rajesh Kumar",
+            licenseType: "Retail Drug License",
+            issuingAuthority: "",
+            issueDate: "",
+            expiryDate: "",
+            holderContact: "9876543210",
+            licenseStatus: "Not Verified",
+            licenseNotes: "Sample demo information. Actual license details must be verified."
+        };
+
+        let selectedDocument = "";
+        let selectedDocumentName = "";
+        let documentType = "";
+
+        const form = document.getElementById("licenseForm");
+
+        // LOAD SAVED DETAILS
+
+        function loadLicenseDetails() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const data = saved ? JSON.parse(saved) : defaultData;
+
+                Object.keys(defaultData).forEach(function(key) {
+                    const field = document.getElementById(key);
+
+                    if (field) {
+                        field.value = data[key] ?? defaultData[key];
+                    }
+                });
+
+                selectedDocument =
+                    localStorage.getItem("citycareLicenseDocument") || "";
+
+                selectedDocumentName =
+                    localStorage.getItem("citycareLicenseDocumentName") || "";
+
+                documentType =
+                    localStorage.getItem("citycareLicenseDocumentType") || "";
+
+                updateDocumentPreview();
+
+            } catch (error) {
+                alert("Unable to load saved license details.");
+            }
+        }
+
+        // UPLOAD DOCUMENT
+
+        document.getElementById("licenseDocument").addEventListener("change", function() {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = [
+                "application/pdf",
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Please select a PDF, JPG, PNG or WEBP file.");
+                this.value = "";
+                return;
+            }
+
+            if (file.size > 1024 * 1024) {
+                alert("Document size must be less than 1 MB.");
+                this.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                selectedDocument = event.target.result;
+                selectedDocumentName = file.name;
+                documentType = file.type;
+
+                updateDocumentPreview();
+            };
+
+            reader.onerror = function() {
+                alert("Unable to read this document. Please try again.");
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+        // DOCUMENT PREVIEW
+
+        function updateDocumentPreview() {
+
+            const preview = document.getElementById("documentPreview");
+            const fileInfo = document.getElementById("fileInfo");
+            const fileName = document.getElementById("fileName");
+            const actions = document.getElementById("documentActions");
+
+            if (!selectedDocument) {
+
+                preview.innerHTML = `
+                    <i class="fa-solid fa-file-circle-question"></i>
+                    <p>No document selected</p>
+                `;
+
+                fileInfo.classList.remove("show");
+                actions.innerHTML = "";
+
+                return;
+            }
+
+            fileInfo.classList.add("show");
+            fileName.textContent = selectedDocumentName;
+
+            if (documentType === "application/pdf") {
+
+                preview.innerHTML = `
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <p>PDF document selected</p>
+                `;
+
+            } else {
+
+                preview.innerHTML = `
+                    <img src="${selectedDocument}" alt="License Document Preview">
+                `;
+
+            }
+
+            actions.innerHTML = `
+                <a href="${selectedDocument}" target="_blank" rel="noopener"
+                   class="btn-view">
+                    <i class="fa-solid fa-eye me-1"></i>
+                    View Document
+                </a>
+            `;
+        }
+
+        // REMOVE DOCUMENT
+
+        function removeDocument() {
+
+            selectedDocument = "";
+            selectedDocumentName = "";
+            documentType = "";
+
+            document.getElementById("licenseDocument").value = "";
+
+            updateDocumentPreview();
+        }
+
+        document.getElementById("removeDocumentBtn").addEventListener("click", removeDocument);
+
+        // SAVE LICENSE DETAILS
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const issue = document.getElementById("issueDate").value;
+            const expiry = document.getElementById("expiryDate").value;
+
+            if (issue && expiry && new Date(expiry) < new Date(issue)) {
+                alert("Expiry date cannot be earlier than issue date.");
+                return;
+            }
+
+            const licenseData = {};
+
+            Object.keys(defaultData).forEach(function(key) {
+                licenseData[key] = document.getElementById(key).value.trim();
+            });
+
+            try {
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(licenseData));
+
+                if (selectedDocument) {
+
+                    localStorage.setItem("citycareLicenseDocument", selectedDocument);
+                    localStorage.setItem("citycareLicenseDocumentName", selectedDocumentName);
+                    localStorage.setItem("citycareLicenseDocumentType", documentType);
+
+                } else {
+
+                    localStorage.removeItem("citycareLicenseDocument");
+                    localStorage.removeItem("citycareLicenseDocumentName");
+                    localStorage.removeItem("citycareLicenseDocumentType");
+
+                }
+
+                alert("License details saved successfully!");
+
+            } catch (error) {
+                alert("Browser storage is full. Please use a smaller document and try again.");
+            }
+
+        });
+
+        // RESET FORM
+
+        form.addEventListener("reset", function() {
+
+            setTimeout(function() {
+
+                Object.keys(defaultData).forEach(function(key) {
+                    document.getElementById(key).value = defaultData[key];
+                });
+
+                removeDocument();
+
+            }, 0);
+
+        });
+
+        // MOBILE SIDEBAR
+
+        const sidebar = document.getElementById("sidebar");
+        const menuToggle = document.getElementById("menuToggle");
+
+        menuToggle.addEventListener("click", function() {
+            sidebar.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function(event) {
+
+            if (
+                window.innerWidth <= 991 &&
+                !sidebar.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                sidebar.classList.remove("show");
+            }
+
+        });
+
+        // LOGOUT - HEADER AND SIDEBAR
+
+        function logoutAdmin() {
+
+            const confirmLogout = confirm("Are you sure you want to logout?");
+
+            if (confirmLogout) {
+                window.location.href = "login.html";
+            }
+
+        }
+
+        document.getElementById("sidebarLogout").addEventListener("click", function(event) {
+            event.preventDefault();
+            logoutAdmin();
+        });
+
+        document.getElementById("headerLogout").addEventListener("click", logoutAdmin);
+
+        // INITIALIZE
+
+        loadLicenseDetails();
+
+    </script>
+
+</body>
+</html>

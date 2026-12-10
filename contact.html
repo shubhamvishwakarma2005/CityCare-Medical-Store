@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | CityCare Medical Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .page-banner {
+            background: linear-gradient(120deg, #102d25, #198754);
+            padding: 75px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .page-banner h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-banner p {
+            max-width: 650px;
+            margin: auto;
+            color: #e4f5eb;
+        }
+
+        .contact-section {
+            padding: 70px 0;
+            background: #f8faf9;
+        }
+
+        .section-label {
+            color: #198754;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .contact-card {
+            background: white;
+            border: 1px solid #e5eee8;
+            padding: 27px;
+            border-radius: 13px;
+            height: 100%;
+            transition: .3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,.03);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.07);
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            background: #e8f5ed;
+            color: #198754;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .contact-card h5 {
+            color: #172b3c;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: #687780;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .contact-card a {
+            color: #198754;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .contact-form-box {
+            background: white;
+            border: 1px solid #e5eee8;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.04);
+        }
+
+        .contact-form-box h3 {
+            color: #172b3c;
+            font-weight: 800;
+        }
+
+        .contact-form-box .form-control,
+        .contact-form-box .form-select {
+            min-height: 49px;
+            border-radius: 8px;
+            border: 1px solid #dce6df;
+            font-size: 14px;
+        }
+
+        .contact-form-box textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .contact-form-box .form-control:focus,
+        .contact-form-box .form-select:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 .2rem rgba(25,135,84,.12);
+        }
+
+        .map-box {
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid #e5eee8;
+            height: 390px;
+            background: #e8f5ed;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .timing-box {
+            background: #eaf5ee;
+            padding: 25px;
+            border-radius: 13px;
+        }
+
+        .timing-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #d5e8db;
+            font-size: 14px;
+            color: #365b46;
+        }
+
+        .timing-row:last-child {
+            border-bottom: none;
+        }
+
+        .faq-section {
+            background: white;
+            padding: 70px 0;
+        }
+
+        .accordion-item {
+            border: 1px solid #e5eee8 !important;
+            border-radius: 9px !important;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            font-weight: 700;
+            color: #172b3c;
+            padding: 18px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #eaf5ee;
+            color: #198754;
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        .accordion-body {
+            color: #687780;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .whatsapp-btn {
+            background: #198754;
+            color: white !important;
+            padding: 12px 22px;
+            display: inline-block;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #146c43;
+            transform: translateY(-2px);
+        }
+
+        #formMessage {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 576px) {
+            .page-banner {
+                padding: 55px 15px;
+            }
+
+            .contact-section,
+            .faq-section {
+                padding: 45px 0;
+            }
+
+            .contact-form-box {
+                padding: 23px;
+            }
+
+            .map-box {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span><i class="fa-solid fa-location-dot me-2"></i>Gomti Nagar, Lucknow, Uttar Pradesh</span>
+            <span><i class="fa-solid fa-clock me-2"></i>Open: 9:00 AM - 10:00 PM</span>
+            <span><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fa-solid fa-house-medical text-success me-2"></i>
+                CityCare <span class="text-success">Medical Store</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="medicines.html">Medicines</a></li>
+                    <li class="nav-item"><a class="nav-link" href="license.html">Drug License</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pharmacist.html">Pharmacist</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-success px-3 ms-lg-2" href="#contactForm">Get In Touch</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Get In Touch With Us</h1>
+            <p>
+                Have a question or need assistance? Contact CityCare Medical
+                Store. We are happy to help with your general enquiries.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="contact-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <span class="section-label">CONTACT INFORMATION</span>
+                <h2 class="fw-bold mt-2">We Are Here To Help</h2>
+                <p class="text-secondary">Reach out to us through any of the following channels.</p>
+            </div>
+
+            <div class="row g-4 mb-5">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h5>Our Store Address</h5>
+                        <p>Gomti Nagar, Lucknow, Uttar Pradesh, India</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Gomti+Nagar+Lucknow" target="_blank" rel="noopener">
+                            View on Google Maps <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h5>Phone Number</h5>
+                        <p>Call us for general store-related enquiries.</p>
+                        <a href="tel:+919876543210">+91 98765 43210</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <h5>Email Address</h5>
+                        <p>Send us your questions and general enquiries.</p>
+                        <a href="mailto:info@citycare-demo.in">info@citycare-demo.in</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Contact Form and Timing -->
+            <div class="row g-4 align-items-stretch">
+
+                <div class="col-lg-7">
+                    <div class="contact-form-box h-100" id="contactForm">
+
+                        <span class="section-label">SEND US A MESSAGE</span>
+                        <h3 class="mt-2 mb-2">Write To Us</h3>
+                        <p class="text-secondary small mb-4">
+                            Fill out this demo form with your contact details and message.
+                        </p>
+
+                        <div id="formMessage"></div>
+
+                        <form id="contactFormElement">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Full Name *</label>
+                                    <input type="text" class="form-control" id="fullName"
+                                        placeholder="Enter your full name" required maxlength="80">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email Address *</label>
+                                    <input type="email" class="form-control" id="email"
+                                        placeholder="Enter your email" required maxlength="120">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone"
+                                        placeholder="Enter 10-digit mobile number"
+                                        pattern="[6-9][0-9]{9}" maxlength="10" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Subject *</label>
+                                    <select class="form-select" id="subject" required>
+                                        <option value="">Select Subject</option>
+                                        <option value="General Enquiry">General Enquiry</option>
+                                        <option value="Product Enquiry">Product Enquiry</option>
+                                        <option value="Store Information">Store Information</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Your Message *</label>
+                                    <textarea class="form-control" id="message"
+                                        placeholder="Write your message here..."
+                                        required minlength="10" maxlength="1000"></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-success px-4 py-3 w-100">
+                                        Submit Enquiry <i class="fa-solid fa-paper-plane ms-2"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                        <p class="text-secondary small mt-3 mb-0">
+                            Demo only: this form does not send or store messages on a server.
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- Opening Hours -->
+                <div class="col-lg-5">
+
+                    <div class="timing-box mb-4">
+                        <h4 class="fw-bold mb-3">
+                            <i class="fa-solid fa-clock me-2"></i>Opening Hours
+                        </h4>
+
+                        <div class="timing-row">
+                            <span>Monday - Sunday</span>
+                            <strong>9:00 AM - 10:00 PM</strong>
+                        </div>
+
+                        <div class="timing-row">
+                            <span>Public Holidays</span>
+                            <strong>Confirm by Phone</strong>
+                        </div>
+
+                        <p class="small text-secondary mt-3 mb-0">
+                            These are sample opening hours. Please confirm before visiting.
+                        </p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+
+                        <h5>Connect on WhatsApp</h5>
+
+                        <p>
+                            You can open WhatsApp to send a general enquiry
+                            to the sample store number.
+                        </p>
+
+                        <a href="https://wa.me/919876543210?text=Hello%20CityCare%20Medical%20Store"
+                            target="_blank" rel="noopener" class="whatsapp-btn mt-2">
+                            <i class="fa-brands fa-whatsapp me-2"></i>Chat on WhatsApp
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Google Maps -->
+    <section class="py-5 bg-white">
+        <div class="container">
+
+            <div class="text-center mb-4">
+                <span class="section-label">FIND OUR LOCATION</span>
+                <h2 class="fw-bold mt-2">Visit Our Store</h2>
+                <p class="text-secondary">Find Gomti Nagar, Lucknow on Google Maps.</p>
+            </div>
+
+            <div class="map-box">
+                <iframe
+                    src="https://maps.google.com/maps?q=Gomti%20Nagar%2C%20Lucknow%2C%20Uttar%20Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Map showing Gomti Nagar, Lucknow">
+                </iframe>
+            </div>
+
+            <p class="text-secondary small mt-2">
+                <i class="fa-solid fa-circle-info me-1"></i>
+                This map shows the general area, not a verified store address.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <span class="section-label">HELP & SUPPORT</span>
+                <h2 class="fw-bold mt-2">Frequently Asked Questions</h2>
+                <p class="text-secondary">Some common questions about our store.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+
+                    <div class="accordion" id="faqAccordion">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Where is CityCare Medical Store located?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The sample store location is listed as Gomti Nagar,
+                                    Lucknow, Uttar Pradesh. Please confirm the exact address
+                                    before visiting.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What are your store opening hours?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The sample opening hours are 9:00 AM to 10:00 PM.
+                                    Please call to confirm current timings.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can I enquire about product availability?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, you can contact the store for product enquiries.
+                                    Actual availability should always be confirmed directly.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Can I send an enquiry through this website?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    This demonstration form validates the information entered
+                                    but does not send messages to the store. A backend or
+                                    email integration will be needed for real enquiries.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Can I get medical advice through the contact form?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    No. The contact form is for general store enquiries only.
+                                    For diagnosis or treatment advice, consult a qualified
+                                    healthcare professional.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+                    <h4><i class="fa-solid fa-house-medical me-2"></i>CityCare Medical Store</h4>
+                    <p>Your neighbourhood healthcare partner in Gomti Nagar, Lucknow.</p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="medicines.html">Medicines</a></li>
+                        <li><a href="license.html">Drug License</a></li>
+                        <li><a href="pharmacist.html">Pharmacist</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>Contact Information</h5>
+                    <p><i class="fa-solid fa-location-dot me-2"></i>Gomti Nagar, Lucknow</p>
+                    <p><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i>info@citycare-demo.in</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <p class="mb-0">© <span id="currentYear"></span> CityCare Medical Store. All rights reserved.</p>
+                <a href="admin/login.html">Admin Login</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Contact Form Demo Validation -->
+    <script>
+        const contactForm = document.getElementById("contactFormElement");
+        const formMessage = document.getElementById("formMessage");
+
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+                contactForm.reportValidity();
+                return;
+            }
+
+            formMessage.style.display = "block";
+            formMessage.style.background = "#fff3cd";
+            formMessage.style.color = "#856404";
+            formMessage.textContent =
+            "Demo form validated successfully. No message has been sent or stored. Backend integration is required.";
+
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>

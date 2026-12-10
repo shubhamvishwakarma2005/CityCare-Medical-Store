@@ -1,0 +1,1621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Stock Updates</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background: #f4f7f6;
+            color: #172b3c;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 235px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #172b3c;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: .3s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #fff;
+            padding: 5px 8px 22px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #fff;
+            color: #198754;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .brand h4 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 9px;
+            color: #b9d9c7;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .menu {
+            margin-top: 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .menu-heading {
+            color: #8fa3b4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            margin: 23px 10px 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd5df;
+            text-decoration: none;
+            padding: 11px 12px;
+            border-radius: 7px;
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .sidebar-menu a i {
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #198754;
+            color: #fff;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 0px;
+            border-radius: 8px;
+            background-color: #DC3545;
+        }
+
+        .sidebar-bottom a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+            padding: 11px 12px;
+            border-radius: 7px;
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .sidebar-bottom a i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-bottom a:hover {
+            background: #bb2d3b;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 235px;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .top-header {
+            height: 65px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(23,43,60,.05);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: transparent;
+            color: #172b3c;
+            font-size: 19px;
+        }
+
+        .header-left h5 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .header-left p {
+            color: #89968f;
+            font-size: 10px;
+            margin: 2px 0 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .admin-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #dff4e7;
+            color: #198754;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .admin-info strong {
+            display: block;
+            font-size: 11px;
+        }
+
+        .admin-info small {
+            display: block;
+            color: #89968f;
+            font-size: 10px;
+        }
+
+        .header-logout {
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .header-logout:hover {
+            background: #bb2d3b;
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            padding: 28px 30px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h4 {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: #74818c;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .refresh-btn {
+            background: #198754;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .refresh-btn:hover {
+            background: #146c43;
+        }
+
+        /* STATISTICS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 19px;
+            border-radius: 11px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: #7b8791;
+            margin: 0;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+            color: #198754;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-orange {
+            background: #ffedd5;
+            color: #ea580c;
+        }
+
+        .icon-red {
+            background: #fee2e2;
+            color: #dc3545;
+        }
+
+        /* CONTENT CARDS */
+        .content-card {
+            background: #fff;
+            border-radius: 11px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+            margin-bottom: 24px;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .table-heading h5 {
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            width: 230px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: #87939d;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 9px 12px 9px 35px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .filter-select {
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 9px 12px;
+            font-size: 13px;
+            outline: none;
+            color: #45535e;
+        }
+
+        /* TABLE */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            min-width: 850px;
+            vertical-align: middle;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f5f8f7;
+            color: #53616d;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 14px 12px;
+            white-space: nowrap;
+            border-bottom: 1px solid #e8eeee;
+        }
+
+        .table tbody td {
+            padding: 13px 12px;
+            font-size: 13px;
+            color: #45535e;
+            border-bottom: 1px solid #edf0f0;
+        }
+
+        .medicine-image {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #f1f5f4;
+        }
+
+        .medicine-name {
+            font-weight: 700;
+            color: #172b3c;
+        }
+
+        .stock-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .stock-in {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .stock-low {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .stock-out {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .update-btn {
+            background: #198754;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 11px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .update-btn:hover {
+            background: #146c43;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 10px;
+            color: #89949d;
+        }
+
+        .empty-state i {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        /* HISTORY */
+        .history-type {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .history-add {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .history-remove {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* MODAL */
+        .modal-content {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .modal-header {
+            background: #f4f8f6;
+            border-bottom: 1px solid #e8eeee;
+            padding: 18px 22px;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .modal-body {
+            padding: 22px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #344454;
+            margin-bottom: 7px;
+        }
+
+        .form-control,
+        .form-select {
+            font-size: 13px;
+            padding: 10px 12px;
+            border-color: #dfe6e4;
+            border-radius: 7px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 .15rem rgba(25,135,84,.12);
+        }
+
+        .medicine-info {
+            background: #f4f8f6;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .medicine-info strong {
+            color: #172b3c;
+        }
+
+        .notice {
+            background: #fff8e7;
+            border: 1px solid #f5dfaa;
+            color: #80621b;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 991px) {
+            .sidebar {
+                left: -235px;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .page-content {
+                padding: 22px 18px;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .filter-select {
+                flex: 1;
+            }
+
+            .content-card {
+                padding: 15px;
+            }
+
+            .page-heading h4 {
+                font-size: 20px;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .top-header {
+                padding: 0 13px;
+            }
+
+            .header-left h5 {
+                font-size: 14px;
+            }
+
+            .admin-info div:last-child {
+                display: none;
+            }
+
+            .header-logout {
+                padding: 7px 9px;
+            }
+
+            .page-content {
+                padding: 17px 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-house-medical"></i>
+        </div>
+
+        <div>
+            <h4>CityCare</h4>
+            <span>MEDICAL STORE</span>
+        </div>
+
+    </div>
+
+    <div class="menu">
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="store-profile.html">
+                    <i class="fa-solid fa-store"></i>
+                    Store Profile
+                </a>
+            </li>
+
+            <li>
+                <a href="manage-medicines.html">
+                    <i class="fa-solid fa-capsules"></i>
+                    Manage Medicines
+                </a>
+            </li>
+
+            <li>
+                <a href="manage-license.html">
+                    <i class="fa-solid fa-file-shield"></i>
+                    License Details
+                </a>
+            </li>
+
+            <li>
+                <a href="manage-pharmacist.html">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    Pharmacist Details
+                </a>
+            </li>
+
+            <li>
+                <a href="stock-updates.html" class="active">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Stock Updates
+                </a>
+            </li>
+
+            <li>
+                <a href="qr-generator.html">
+                    <i class="fa-solid fa-qrcode"></i>
+                    QR Code Generator
+                </a>
+            </li>
+
+        </ul>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="change-password.html">
+                    <i class="fa-solid fa-key"></i>
+                    Change Password
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <a href="#" id="sidebarLogout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <h5>Stock Updates</h5>
+                <p>CityCare Medical Store Management Panel</p>
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="admin-info">
+
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Super Admin</small>
+                </div>
+
+            </div>
+
+            <button class="header-logout" id="headerLogout">
+                <i class="fa-solid fa-right-from-bracket me-1"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+        <div class="page-heading">
+
+            <div>
+                <h4>Stock Management</h4>
+                <p>Monitor and update your medicine inventory.</p>
+            </div>
+
+            <button class="refresh-btn" onclick="loadMedicines()">
+                <i class="fa-solid fa-rotate me-1"></i>
+                Refresh Stock
+            </button>
+
+        </div>
+
+        <div class="notice">
+            <i class="fa-solid fa-circle-info me-1"></i>
+            <strong>Important:</strong> Stock changes are saved in this browser and are shared with
+            the Manage Medicines page through the same localStorage data. This is a frontend demo,
+            not a live inventory system.
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div>
+                    <h3 id="totalMedicines">0</h3>
+                    <p>Total Medicines</p>
+                </div>
+                <div class="stat-icon icon-green">
+                    <i class="fa-solid fa-capsules"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <h3 id="inStockMedicines">0</h3>
+                    <p>In Stock</p>
+                </div>
+                <div class="stat-icon icon-blue">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <h3 id="lowStockMedicines">0</h3>
+                    <p>Low Stock</p>
+                </div>
+                <div class="stat-icon icon-orange">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <h3 id="outStockMedicines">0</h3>
+                    <p>Out of Stock</p>
+                </div>
+                <div class="stat-icon icon-red">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- STOCK TABLE -->
+        <div class="content-card">
+
+            <div class="table-heading">
+
+                <h5>
+                    <i class="fa-solid fa-boxes-stacked me-2 text-success"></i>
+                    Medicine Stock
+                </h5>
+
+                <div class="filters">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search medicine..."
+                            oninput="renderMedicines()"
+                        >
+                    </div>
+
+                    <select
+                        class="filter-select"
+                        id="stockFilter"
+                        onchange="renderMedicines()"
+                    >
+                        <option value="all">All Stock</option>
+                        <option value="in">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Medicine Name</th>
+                            <th>Category</th>
+                            <th>Current Quantity</th>
+                            <th>Stock Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="medicineTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="empty-state d-none" id="emptyState">
+                <i class="fa-solid fa-box-open d-block"></i>
+                <h6>No Medicine Found</h6>
+                <p class="mb-0">
+                    Add medicines from Manage Medicines or change your filter.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STOCK HISTORY -->
+        <div class="content-card">
+
+            <div class="table-heading">
+
+                <h5>
+                    <i class="fa-solid fa-clock-rotate-left me-2 text-success"></i>
+                    Stock Update History
+                </h5>
+
+                <button
+                    class="btn btn-sm btn-outline-danger"
+                    onclick="clearHistory()"
+                >
+                    <i class="fa-solid fa-trash me-1"></i>
+                    Clear History
+                </button>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Update Type</th>
+                            <th>Quantity Changed</th>
+                            <th>Previous Stock</th>
+                            <th>New Stock</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="empty-state d-none" id="historyEmpty">
+                <i class="fa-solid fa-clock-rotate-left d-block"></i>
+                <h6>No Stock History</h6>
+                <p class="mb-0">
+                    Your stock update activities will appear here.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- STOCK UPDATE MODAL -->
+<div class="modal fade" id="stockModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Update Medicine Stock</h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <form id="stockForm">
+
+                    <input type="hidden" id="medicineId">
+
+                    <div class="medicine-info">
+
+                        <div class="mb-2">
+                            <strong>Medicine:</strong>
+                            <span id="modalMedicineName">-</span>
+                        </div>
+
+                        <div>
+                            <strong>Current Stock:</strong>
+                            <span id="modalCurrentStock">0</span> units
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Update Type *</label>
+
+                        <select class="form-select" id="updateType" required>
+                            <option value="add">Add Stock (+)</option>
+                            <option value="remove">Remove Stock (-)</option>
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Quantity *</label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="updateQuantity"
+                            min="1"
+                            step="1"
+                            placeholder="Enter quantity"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Reason / Note</label>
+
+                        <textarea
+                            class="form-control"
+                            id="updateReason"
+                            rows="3"
+                            placeholder="e.g. New stock received"
+                        ></textarea>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+
+                        <button
+                            type="button"
+                            class="btn btn-light border"
+                            data-bs-dismiss="modal"
+                        >
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="refresh-btn">
+                            <i class="fa-solid fa-floppy-disk me-1"></i>
+                            Update Stock
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    const MEDICINE_KEY = "citycareMedicines";
+    const HISTORY_KEY = "citycareStockHistory";
+
+    let medicines = [];
+    let history = [];
+
+    const stockModal = new bootstrap.Modal(
+        document.getElementById("stockModal")
+    );
+
+    // LOAD MEDICINES AND HISTORY
+    function loadMedicines() {
+
+        try {
+
+            medicines = JSON.parse(
+                localStorage.getItem(MEDICINE_KEY)
+            ) || [];
+
+            if (!Array.isArray(medicines)) {
+                medicines = [];
+            }
+
+        } catch (error) {
+            medicines = [];
+        }
+
+        try {
+
+            history = JSON.parse(
+                localStorage.getItem(HISTORY_KEY)
+            ) || [];
+
+            if (!Array.isArray(history)) {
+                history = [];
+            }
+
+        } catch (error) {
+            history = [];
+        }
+
+        renderMedicines();
+        renderHistory();
+
+    }
+
+    // SAVE MEDICINE DATA
+    function saveMedicines() {
+
+        try {
+
+            localStorage.setItem(
+                MEDICINE_KEY,
+                JSON.stringify(medicines)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            alert("Unable to save stock. Browser storage may be full.");
+            return false;
+
+        }
+
+    }
+
+    // GET STOCK STATUS
+    function getStockStatus(quantity) {
+
+        const qty = Number(quantity) || 0;
+
+        if (qty <= 0) {
+            return {
+                text: "Out of Stock",
+                className: "stock-out",
+                filter: "out"
+            };
+        }
+
+        if (qty <= 10) {
+            return {
+                text: "Low Stock",
+                className: "stock-low",
+                filter: "low"
+            };
+        }
+
+        return {
+            text: "In Stock",
+            className: "stock-in",
+            filter: "in"
+        };
+
+    }
+
+    // UPDATE STATISTICS
+    function updateStatistics() {
+
+        document.getElementById("totalMedicines").textContent =
+            medicines.length;
+
+        document.getElementById("inStockMedicines").textContent =
+            medicines.filter(m => Number(m.quantity) > 10).length;
+
+        document.getElementById("lowStockMedicines").textContent =
+            medicines.filter(m =>
+                Number(m.quantity) > 0 && Number(m.quantity) <= 10
+            ).length;
+
+        document.getElementById("outStockMedicines").textContent =
+            medicines.filter(m => Number(m.quantity) <= 0).length;
+
+    }
+
+    // RENDER MEDICINE TABLE
+    function renderMedicines() {
+
+        const table = document.getElementById("medicineTable");
+        const emptyState = document.getElementById("emptyState");
+
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase().trim();
+
+        const filter = document.getElementById("stockFilter").value;
+
+        updateStatistics();
+
+        const filtered = medicines.filter(m => {
+
+            const matchesSearch =
+                String(m.name || "").toLowerCase().includes(search) ||
+                String(m.category || "").toLowerCase().includes(search) ||
+                String(m.manufacturer || "").toLowerCase().includes(search);
+
+            const status = getStockStatus(m.quantity);
+
+            const matchesFilter =
+                filter === "all" || status.filter === filter;
+
+            return matchesSearch && matchesFilter;
+
+        });
+
+        table.innerHTML = "";
+
+        if (filtered.length === 0) {
+
+            emptyState.classList.remove("d-none");
+            return;
+
+        }
+
+        emptyState.classList.add("d-none");
+
+        filtered.forEach(m => {
+
+            const tr = document.createElement("tr");
+
+            const imageCell = document.createElement("td");
+            const img = document.createElement("img");
+
+            img.className = "medicine-image";
+            img.alt = "Medicine";
+
+            img.src = m.image ||
+                "https://placehold.co/80x80/f1f5f4/198754?text=Medicine";
+
+            imageCell.appendChild(img);
+
+            const nameCell = document.createElement("td");
+            const name = document.createElement("div");
+
+            name.className = "medicine-name";
+            name.textContent = m.name || "Unnamed Medicine";
+
+            nameCell.appendChild(name);
+
+            const categoryCell = document.createElement("td");
+            categoryCell.textContent = m.category || "-";
+
+            const quantityCell = document.createElement("td");
+            quantityCell.innerHTML =
+                "<strong>" + (Number(m.quantity) || 0) + "</strong> units";
+
+            const statusCell = document.createElement("td");
+            const status = getStockStatus(m.quantity);
+
+            const badge = document.createElement("span");
+            badge.className = "stock-badge " + status.className;
+            badge.textContent = status.text;
+
+            statusCell.appendChild(badge);
+
+            const actionCell = document.createElement("td");
+
+            const button = document.createElement("button");
+
+            button.className = "update-btn";
+            button.innerHTML =
+                '<i class="fa-solid fa-pen-to-square me-1"></i> Update';
+
+            button.addEventListener("click", function () {
+                openStockModal(m.id);
+            });
+
+            actionCell.appendChild(button);
+
+            tr.append(
+                imageCell,
+                nameCell,
+                categoryCell,
+                quantityCell,
+                statusCell,
+                actionCell
+            );
+
+            table.appendChild(tr);
+
+        });
+
+    }
+
+    // OPEN STOCK UPDATE MODAL
+    function openStockModal(id) {
+
+        const medicine = medicines.find(m =>
+            String(m.id) === String(id)
+        );
+
+        if (!medicine) {
+            alert("Medicine not found.");
+            return;
+        }
+
+        document.getElementById("stockForm").reset();
+
+        document.getElementById("medicineId").value = medicine.id;
+
+        document.getElementById("modalMedicineName").textContent =
+            medicine.name || "Unnamed Medicine";
+
+        document.getElementById("modalCurrentStock").textContent =
+            Number(medicine.quantity) || 0;
+
+        stockModal.show();
+
+    }
+
+    // SAVE STOCK UPDATE
+    document.getElementById("stockForm").addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const id = document.getElementById("medicineId").value;
+
+        const medicine = medicines.find(m =>
+            String(m.id) === String(id)
+        );
+
+        if (!medicine) {
+            alert("Medicine not found. Please refresh the page.");
+            return;
+        }
+
+        const type = document.getElementById("updateType").value;
+
+        const quantity = Number(
+            document.getElementById("updateQuantity").value
+        );
+
+        const reason = document.getElementById("updateReason")
+            .value.trim();
+
+        if (!Number.isSafeInteger(quantity) || quantity <= 0) {
+            alert("Please enter a valid whole number greater than zero.");
+            return;
+        }
+
+        const previousStock = Number(medicine.quantity) || 0;
+
+        let newStock;
+
+        if (type === "add") {
+
+            newStock = previousStock + quantity;
+
+            if (!Number.isSafeInteger(newStock)) {
+                alert("Stock quantity is too large.");
+                return;
+            }
+
+        } else {
+
+            if (quantity > previousStock) {
+                alert("You cannot remove more stock than currently available.");
+                return;
+            }
+
+            newStock = previousStock - quantity;
+
+        }
+
+        const oldQuantity = medicine.quantity;
+
+        medicine.quantity = newStock;
+
+        if (!saveMedicines()) {
+            medicine.quantity = oldQuantity;
+            return;
+        }
+
+        // SAVE HISTORY
+        const historyEntry = {
+            id: Date.now(),
+            medicineId: medicine.id,
+            medicineName: medicine.name || "Unnamed Medicine",
+            type: type,
+            quantity: quantity,
+            previousStock: previousStock,
+            newStock: newStock,
+            reason: reason,
+            date: new Date().toISOString()
+        };
+
+        history.unshift(historyEntry);
+
+        try {
+
+            localStorage.setItem(
+                HISTORY_KEY,
+                JSON.stringify(history)
+            );
+
+        } catch (error) {
+
+            alert(
+                "Stock was updated, but history could not be saved because browser storage is full."
+            );
+
+        }
+
+        stockModal.hide();
+
+        renderMedicines();
+        renderHistory();
+
+        alert("Medicine stock updated successfully!");
+
+    });
+
+    // RENDER HISTORY TABLE
+    function renderHistory() {
+
+        const table = document.getElementById("historyTable");
+        const empty = document.getElementById("historyEmpty");
+
+        table.innerHTML = "";
+
+        if (history.length === 0) {
+
+            empty.classList.remove("d-none");
+            return;
+
+        }
+
+        empty.classList.add("d-none");
+
+        history.forEach(item => {
+
+            const tr = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = item.medicineName || "Medicine";
+
+            const typeCell = document.createElement("td");
+
+            const typeBadge = document.createElement("span");
+
+            typeBadge.className = "history-type " +
+                (item.type === "add" ? "history-add" : "history-remove");
+
+            typeBadge.textContent =
+                item.type === "add" ? "Stock Added" : "Stock Removed";
+
+            typeCell.appendChild(typeBadge);
+
+            const quantityCell = document.createElement("td");
+
+            quantityCell.textContent =
+                (item.type === "add" ? "+" : "-") + item.quantity;
+
+            const previousCell = document.createElement("td");
+            previousCell.textContent = item.previousStock;
+
+            const newCell = document.createElement("td");
+            newCell.textContent = item.newStock;
+
+            const dateCell = document.createElement("td");
+
+            const date = new Date(item.date);
+
+            dateCell.textContent = isNaN(date.getTime())
+                ? "-"
+                : date.toLocaleString("en-IN");
+
+            tr.append(
+                nameCell,
+                typeCell,
+                quantityCell,
+                previousCell,
+                newCell,
+                dateCell
+            );
+
+            table.appendChild(tr);
+
+        });
+
+    }
+
+    // CLEAR HISTORY
+    function clearHistory() {
+
+        if (history.length === 0) {
+            alert("No history available.");
+            return;
+        }
+
+        if (!confirm("Are you sure you want to clear all stock update history?")) {
+            return;
+        }
+
+        try {
+
+            localStorage.removeItem(HISTORY_KEY);
+            history = [];
+
+            renderHistory();
+
+            alert("Stock history cleared successfully!");
+
+        } catch (error) {
+
+            alert("Unable to clear stock history.");
+
+        }
+
+    }
+
+    // SIDEBAR TOGGLE
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+    });
+
+    // CLOSE SIDEBAR ON OUTSIDE CLICK
+    document.addEventListener("click", function (event) {
+
+        if (window.innerWidth <= 991) {
+
+            if (
+                !sidebar.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                sidebar.classList.remove("show");
+            }
+
+        }
+
+    });
+
+    // LOGOUT FUNCTION
+    function logout(event) {
+
+        event.preventDefault();
+
+        if (confirm("Are you sure you want to logout?")) {
+            window.location.href = "login.html";
+        }
+
+    }
+
+    // SIDEBAR LOGOUT
+    document.getElementById("sidebarLogout")
+        .addEventListener("click", logout);
+
+    // HEADER LOGOUT
+    document.getElementById("headerLogout")
+        .addEventListener("click", logout);
+
+    // INITIAL LOAD
+    loadMedicines();
+
+    // UPDATE IF ANOTHER PAGE CHANGES LOCALSTORAGE
+    window.addEventListener("storage", function (event) {
+
+        if (
+            event.key === MEDICINE_KEY ||
+            event.key === HISTORY_KEY
+        ) {
+            loadMedicines();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

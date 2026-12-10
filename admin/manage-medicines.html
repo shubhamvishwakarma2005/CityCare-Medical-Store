@@ -1,0 +1,1408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Medicines | CityCare Medical Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background: #f3f8f5;
+            color: #172b3c;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 235px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #172b3c;
+            color: white;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            transition: .3s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 5px 8px 22px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: white;
+            color: #198754;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .brand h4 {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 9px;
+            line-height: 1.2;
+            color: #b9d9c7;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .menu-heading {
+            color: #8fa3b4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            margin: 23px 10px 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 7px;
+            color: #cbd5df;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .sidebar-menu a i {
+            width: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #198754;
+            color: white;
+        }
+
+        /* Sidebar Logout */
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 13px;
+        }
+
+        .sidebar-bottom a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 7px;
+            color: whitesmoke;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            background-color: #DC3545;
+            transition: .25s;
+        }
+
+        .sidebar-bottom a i {
+            width: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .sidebar-bottom a:hover {
+            background: #bb2d3b;
+            color: white;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            margin-left: 235px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+
+        .top-header {
+            height: 65px;
+            background: white;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(23,43,60,.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle {
+            border: none;
+            background: transparent;
+            color: #172b3c;
+            font-size: 19px;
+            display: none;
+        }
+
+        .header-left h5 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .header-left p {
+            color: #89968f;
+            font-size: 10px;
+            margin: 2px 0 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .admin-avatar {
+            width: 35px;
+            height: 35px;
+            background: #dff4e7;
+            color: #198754;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .admin-info strong {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .admin-info small {
+            display: block;
+            color: #89968f;
+            font-size: 10px;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .header-logout {
+            background: #DC3545;
+            border: none;
+            color: whitesmoke;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .header-logout:hover {
+            background: #bb2d3b;
+        }
+
+        /* Page Content */
+
+        .page-content {
+            padding: 23px 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 21px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .page-heading h2 {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .page-heading p {
+            color: #89968f;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .breadcrumb-text {
+            color: #89968f;
+            font-size: 11px;
+        }
+
+        .breadcrumb-text span {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        /* Demo Note */
+
+        .demo-note {
+            background: #fff8e8;
+            border: 1px solid #f3e4bd;
+            color: #8b691d;
+            padding: 10px 12px;
+            border-radius: 7px;
+            font-size: 10px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Statistics */
+
+        .stat-card {
+            background: white;
+            border: 1px solid #edf2ee;
+            border-radius: 10px;
+            padding: 17px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(23,43,60,.025);
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(23,43,60,.07);
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: #e2f5e9;
+            color: #198754;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .stat-card p {
+            font-size: 11px;
+            color: #84918a;
+            margin: 0;
+        }
+
+        /* Content Card */
+
+        .content-card {
+            background: white;
+            border: 1px solid #edf2ee;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 3px 12px rgba(23,43,60,.025);
+            margin-top: 20px;
+        }
+
+        .section-heading {
+            font-size: 14px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .section-heading i {
+            color: #198754;
+            margin-right: 8px;
+        }
+
+        /* Buttons */
+
+        .btn-add {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .btn-add:hover {
+            background: #146c43;
+            color: white;
+        }
+
+        .btn-save {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 9px 17px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn-save:hover {
+            background: #146c43;
+            color: white;
+        }
+
+        /* Filters */
+
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 17px;
+        }
+
+        .filter-row .form-control,
+        .filter-row .form-select {
+            min-height: 38px;
+            font-size: 11px;
+            border-color: #dfe5e9;
+            border-radius: 7px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 210px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 13px;
+            top: 12px;
+            color: #87939e;
+            font-size: 12px;
+        }
+
+        .search-box input {
+            padding-left: 35px;
+        }
+
+        /* Table */
+
+        .table-responsive {
+            border: 1px solid #edf2ee;
+            border-radius: 7px;
+        }
+
+        .table {
+            margin-bottom: 0;
+            min-width: 950px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .table thead th {
+            background: #f5f9f6;
+            color: #66766d;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 11px 10px;
+            border-bottom: 1px solid #e7eee9;
+        }
+
+        .table tbody td {
+            color: #52635a;
+            font-size: 10.5px;
+            padding: 12px 10px;
+            border-color: #edf2ee;
+            vertical-align: middle;
+        }
+
+        .medicine-image {
+            width: 39px;
+            height: 39px;
+            border-radius: 7px;
+            background: #e2f5e9;
+            color: #198754;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 16px;
+        }
+
+        .medicine-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .medicine-name {
+            font-weight: 700;
+            color: #172b3c;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-in {
+            background: #e2f5e9;
+            color: #198754;
+        }
+
+        .status-low {
+            background: #fff1df;
+            color: #c77b15;
+        }
+
+        .status-out {
+            background: #ffe8e8;
+            color: #dc3545;
+        }
+
+        .action-btn {
+            width: 27px;
+            height: 27px;
+            border: none;
+            border-radius: 5px;
+            margin-right: 3px;
+            font-size: 10px;
+        }
+
+        .edit-btn {
+            background: #e5f0ff;
+            color: #2878d0;
+        }
+
+        .delete-btn {
+            background: #ffe8e8;
+            color: #dc3545;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px !important;
+            color: #87939e !important;
+        }
+
+        /* Modal */
+
+        .modal-content {
+            border: none;
+            border-radius: 10px;
+        }
+
+        .modal-header {
+            background: #f5f9f6;
+            border-bottom: 1px solid #edf2ee;
+            padding: 16px 20px;
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 13px 20px;
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 38px;
+            font-size: 11px;
+            border-color: #dfe5e9;
+            border-radius: 7px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 3px rgba(25,135,84,.10);
+        }
+
+        .preview-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            border: 1px dashed #cbd5df;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #198754;
+            background: #f8faf9;
+            font-size: 19px;
+        }
+
+        .preview-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 991px) {
+            .sidebar {
+                left: -235px;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media(max-width: 576px) {
+            .top-header {
+                padding: 0 13px;
+            }
+
+            .header-left h5 {
+                font-size: 14px;
+            }
+
+            .admin-info div:last-child {
+                display: none;
+            }
+
+            .header-logout {
+                padding: 7px 9px;
+            }
+
+            .page-content {
+                padding: 17px 13px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .page-heading h2 {
+                font-size: 19px;
+            }
+
+            .filter-row > * {
+                width: 100%;
+                max-width: 100% !important;
+            }
+
+            .content-card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-house-medical"></i>
+            </div>
+            <div>
+                <h4>CityCare</h4>
+                <span>MEDICAL STORE</span>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i>Dashboard</a></li>
+            <li><a href="store-profile.html"><i class="fa-solid fa-store"></i>Store Profile</a></li>
+            <li><a href="manage-medicines.html" class="active"><i class="fa-solid fa-pills"></i>Manage Medicines</a></li>
+            <li><a href="manage-license.html"><i class="fa-solid fa-file-medical"></i>License Details</a></li>
+            <li><a href="manage-pharmacist.html"><i class="fa-solid fa-user-doctor"></i>Pharmacist Details</a></li>
+            <li><a href="stock-updates.html"><i class="fa-solid fa-boxes-stacked"></i>Stock Updates</a></li>
+            <li><a href="qr-generator.html"><i class="fa-solid fa-qrcode"></i>QR Code Generator</a></li>
+        </ul>
+
+        <p class="menu-heading">ACCOUNT</p>
+
+        <ul class="sidebar-menu">
+            <li><a href="change-password.html"><i class="fa-solid fa-key"></i>Change Password</a></li>
+        </ul>
+
+        <div class="sidebar-bottom">
+            <a href="#" id="sidebarLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h5>Manage Medicines</h5>
+                    <p>CityCare Medical Store Management Panel</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="admin-info">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Super Admin</small>
+                    </div>
+                </div>
+
+                <button class="header-logout" id="headerLogout">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i>
+                    Logout
+                </button>
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Manage Medicines</h2>
+                    <p>Add, update and manage your medicine catalogue.</p>
+                </div>
+
+                <div class="breadcrumb-text">
+                    Dashboard / <span>Manage Medicines</span>
+                </div>
+            </div>
+
+            <div class="demo-note">
+                <i class="fa-solid fa-circle-info me-1"></i>
+                <strong>Demo Mode:</strong>
+                Medicines are stored only in this browser. This catalogue is for demonstration and is not a verified inventory or a substitute for prescription and dispensing checks.
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-pills"></i></div>
+                        <h3 id="totalMedicines">0</h3>
+                        <p>Total Medicines</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+                        <h3 id="inStockMedicines">0</h3>
+                        <p>In Stock</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h3 id="lowStockMedicines">0</h3>
+                        <p>Low Stock</p>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+                        <h3 id="outStockMedicines">0</h3>
+                        <p>Out of Stock</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Medicine Inventory -->
+            <div class="content-card">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                    <h5 class="section-heading">
+                        <i class="fa-solid fa-list"></i>
+                        Medicine Inventory
+                    </h5>
+
+                    <button class="btn-add" onclick="openAddModal()">
+                        <i class="fa-solid fa-plus me-1"></i>
+                        Add New Medicine
+                    </button>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="filter-row">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" class="form-control" id="searchInput"
+                            placeholder="Search medicine name or manufacturer...">
+                    </div>
+
+                    <select class="form-select" id="categoryFilter" style="max-width:200px;">
+                        <option value="">All Categories</option>
+                        <option value="Pain Relief">Pain Relief</option>
+                        <option value="Vitamins">Vitamins</option>
+                        <option value="First Aid">First Aid</option>
+                        <option value="Digestive Care">Digestive Care</option>
+                        <option value="Personal Care">Personal Care</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select class="form-select" id="stockFilter" style="max-width:170px;">
+                        <option value="">All Stock Status</option>
+                        <option value="in">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+
+                </div>
+
+                <!-- Medicine Table -->
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Medicine Name</th>
+                                <th>Category</th>
+                                <th>Manufacturer</th>
+                                <th>MRP (₹)</th>
+                                <th>Quantity</th>
+                                <th>Expiry Date</th>
+                                <th>Stock Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicineTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+                    <small class="text-muted" id="resultCount">Showing 0 medicines</small>
+                    <small class="text-muted">Low stock threshold: 10 units or fewer</small>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Add / Edit Medicine Modal -->
+    <div class="modal fade" id="medicineModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">
+                        <i class="fa-solid fa-pills text-success me-2"></i>
+                        Add New Medicine
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <form id="medicineForm">
+
+                    <div class="modal-body">
+                        <input type="hidden" id="medicineId">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Medicine Name *</label>
+                                <input type="text" class="form-control" id="medicineName"
+                                    placeholder="Enter medicine name" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Category *</label>
+                                <select class="form-select" id="medicineCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Pain Relief">Pain Relief</option>
+                                    <option value="Vitamins">Vitamins</option>
+                                    <option value="First Aid">First Aid</option>
+                                    <option value="Digestive Care">Digestive Care</option>
+                                    <option value="Personal Care">Personal Care</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Manufacturer</label>
+                                <input type="text" class="form-control" id="manufacturer"
+                                    placeholder="Enter manufacturer name">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">MRP (₹) *</label>
+                                <input type="number" class="form-control" id="medicinePrice"
+                                    min="0.01" step="0.01" placeholder="Enter MRP" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Available Quantity *</label>
+                                <input type="number" class="form-control" id="medicineQuantity"
+                                    min="0" step="1" placeholder="Enter quantity" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Expiry Date *</label>
+                                <input type="date" class="form-control" id="expiryDate" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Medicine Image</label>
+                                <input type="file" class="form-control" id="medicineImage" accept="image/*">
+                                <small class="text-muted" style="font-size:10px;">
+                                    Optional. Maximum image size 500 KB.
+                                </small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label d-block">Image Preview</label>
+                                <div class="preview-image" id="imagePreview">
+                                    <i class="fa-solid fa-pills"></i>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn-save">
+                            <i class="fa-solid fa-floppy-disk me-1"></i>
+                            Save Medicine
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const STORAGE_KEY = "citycareMedicines";
+
+        const sampleMedicines = [
+            {
+                id: 1,
+                name: "Paracetamol 500mg",
+                category: "Pain Relief",
+                manufacturer: "Sample Manufacturer",
+                price: 25,
+                quantity: 45,
+                expiry: "2027-12-31",
+                image: ""
+            },
+            {
+                id: 2,
+                name: "Vitamin C Tablets",
+                category: "Vitamins",
+                manufacturer: "Sample Manufacturer",
+                price: 120,
+                quantity: 8,
+                expiry: "2027-08-30",
+                image: ""
+            },
+            {
+                id: 3,
+                name: "Antiseptic Solution",
+                category: "First Aid",
+                manufacturer: "Sample Manufacturer",
+                price: 85,
+                quantity: 0,
+                expiry: "2027-10-15",
+                image: ""
+            },
+            {
+                id: 4,
+                name: "ORS Sachet",
+                category: "Digestive Care",
+                manufacturer: "Sample Manufacturer",
+                price: 22,
+                quantity: 30,
+                expiry: "2027-09-20",
+                image: ""
+            },
+            {
+                id: 5,
+                name: "Hand Sanitizer",
+                category: "Personal Care",
+                manufacturer: "Sample Manufacturer",
+                price: 60,
+                quantity: 5,
+                expiry: "2027-11-10",
+                image: ""
+            }
+        ];
+
+        let medicines = [];
+        let selectedImage = "";
+        let medicineModal;
+
+        // Load Medicines
+        function loadMedicines() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                medicines = saved ? JSON.parse(saved) : sampleMedicines;
+
+                if (!Array.isArray(medicines)) {
+                    medicines = sampleMedicines;
+                }
+            } catch (error) {
+                medicines = sampleMedicines;
+            }
+
+            renderMedicines();
+        }
+
+        // Save Medicines
+        function saveMedicines() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(medicines));
+                return true;
+            } catch (error) {
+                alert("Browser storage is full. Please remove some large images and try again.");
+                return false;
+            }
+        }
+
+        // Get Stock Status
+        function getStockStatus(quantity) {
+            if (quantity === 0) {
+                return {
+                    key: "out",
+                    label: "Out of Stock",
+                    className: "status-out"
+                };
+            }
+
+            if (quantity <= 10) {
+                return {
+                    key: "low",
+                    label: "Low Stock",
+                    className: "status-low"
+                };
+            }
+
+            return {
+                key: "in",
+                label: "In Stock",
+                className: "status-in"
+            };
+        }
+
+        // Update Statistics
+        function updateStatistics() {
+            document.getElementById("totalMedicines").textContent = medicines.length;
+
+            document.getElementById("inStockMedicines").textContent =
+                medicines.filter(m => m.quantity > 10).length;
+
+            document.getElementById("lowStockMedicines").textContent =
+                medicines.filter(m => m.quantity > 0 && m.quantity <= 10).length;
+
+            document.getElementById("outStockMedicines").textContent =
+                medicines.filter(m => m.quantity === 0).length;
+        }
+
+        // Escape HTML
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+        // Render Medicine Table
+        function renderMedicines() {
+            const tbody = document.getElementById("medicineTableBody");
+            const search = document.getElementById("searchInput").value.toLowerCase();
+            const category = document.getElementById("categoryFilter").value;
+            const stock = document.getElementById("stockFilter").value;
+
+            const filtered = medicines.filter(function(medicine) {
+                const matchesSearch =
+                    String(medicine.name || "").toLowerCase().includes(search) ||
+                    String(medicine.manufacturer || "").toLowerCase().includes(search);
+
+                const matchesCategory =
+                    !category || medicine.category === category;
+
+                const matchesStock =
+                    !stock || getStockStatus(medicine.quantity).key === stock;
+
+                return matchesSearch && matchesCategory && matchesStock;
+            });
+
+            tbody.innerHTML = "";
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="empty-state">
+                            <i class="fa-solid fa-box-open fa-2x mb-2 d-block"></i>
+                            No medicines found.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                filtered.forEach(function(medicine) {
+                    const status = getStockStatus(Number(medicine.quantity));
+
+                    const imageHTML = medicine.image
+                        ? `<img src="${medicine.image}" alt="Medicine">`
+                        : `<i class="fa-solid fa-pills"></i>`;
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>
+                                <div class="medicine-image">${imageHTML}</div>
+                            </td>
+
+                            <td>
+                                <span class="medicine-name">
+                                    ${escapeHTML(medicine.name)}
+                                </span>
+                            </td>
+
+                            <td>${escapeHTML(medicine.category)}</td>
+                            <td>${escapeHTML(medicine.manufacturer || "-")}</td>
+                            <td>₹${Number(medicine.price).toFixed(2)}</td>
+                            <td>${Number(medicine.quantity)}</td>
+                            <td>${escapeHTML(medicine.expiry)}</td>
+
+                            <td>
+                                <span class="status ${status.className}">
+                                    ${status.label}
+                                </span>
+                            </td>
+
+                            <td>
+                                <button class="action-btn edit-btn"
+                                    onclick="editMedicine(${Number(medicine.id)})"
+                                    title="Edit">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+
+                                <button class="action-btn delete-btn"
+                                    onclick="deleteMedicine(${Number(medicine.id)})"
+                                    title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById("resultCount").textContent =
+                `Showing ${filtered.length} of ${medicines.length} medicines`;
+
+            updateStatistics();
+        }
+
+        // Open Add Modal
+        function openAddModal() {
+            document.getElementById("medicineForm").reset();
+            document.getElementById("medicineId").value = "";
+
+            document.getElementById("modalTitle").innerHTML =
+                '<i class="fa-solid fa-pills text-success me-2"></i> Add New Medicine';
+
+            selectedImage = "";
+
+            document.getElementById("imagePreview").innerHTML =
+                '<i class="fa-solid fa-pills"></i>';
+
+            medicineModal.show();
+        }
+
+        // Edit Medicine
+        function editMedicine(id) {
+            const medicine = medicines.find(m => m.id === id);
+            if (!medicine) return;
+
+            document.getElementById("medicineId").value = medicine.id;
+            document.getElementById("medicineName").value = medicine.name;
+            document.getElementById("medicineCategory").value = medicine.category;
+            document.getElementById("manufacturer").value = medicine.manufacturer || "";
+            document.getElementById("medicinePrice").value = medicine.price;
+            document.getElementById("medicineQuantity").value = medicine.quantity;
+            document.getElementById("expiryDate").value = medicine.expiry;
+
+            selectedImage = medicine.image || "";
+
+            document.getElementById("imagePreview").innerHTML = selectedImage
+                ? `<img src="${selectedImage}" alt="Medicine Preview">`
+                : '<i class="fa-solid fa-pills"></i>';
+
+            document.getElementById("modalTitle").innerHTML =
+                '<i class="fa-solid fa-pen text-success me-2"></i> Edit Medicine';
+
+            document.getElementById("medicineImage").value = "";
+            medicineModal.show();
+        }
+
+        // Image Upload and Preview
+        document.getElementById("medicineImage").addEventListener("change", function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select a valid image.");
+                this.value = "";
+                return;
+            }
+
+            if (file.size > 500 * 1024) {
+                alert("Image size must be less than 500 KB.");
+                this.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                selectedImage = event.target.result;
+
+                document.getElementById("imagePreview").innerHTML =
+                    `<img src="${selectedImage}" alt="Medicine Preview">`;
+            };
+
+            reader.readAsDataURL(file);
+        });
+
+        // Save Add / Edit Form
+        document.getElementById("medicineForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!this.checkValidity()) {
+                this.reportValidity();
+                return;
+            }
+
+            const idValue = document.getElementById("medicineId").value;
+
+            const medicineData = {
+                id: idValue ? Number(idValue) : Date.now(),
+                name: document.getElementById("medicineName").value.trim(),
+                category: document.getElementById("medicineCategory").value,
+                manufacturer: document.getElementById("manufacturer").value.trim(),
+                price: Number(document.getElementById("medicinePrice").value),
+                quantity: Number(document.getElementById("medicineQuantity").value),
+                expiry: document.getElementById("expiryDate").value,
+                image: selectedImage
+            };
+
+            if (medicineData.price <= 0 || medicineData.quantity < 0 ||
+                !Number.isInteger(medicineData.quantity)) {
+                alert("Please enter a valid price and whole-number quantity.");
+                return;
+            }
+
+            if (
+                new Date(medicineData.expiry + "T00:00:00") <=
+                new Date(new Date().toDateString())
+            ) {
+                alert("Please enter a future expiry date.");
+                return;
+            }
+
+            if (idValue) {
+                const index = medicines.findIndex(m => m.id === Number(idValue));
+
+                if (index !== -1) {
+                    medicines[index] = medicineData;
+                }
+            } else {
+                medicines.unshift(medicineData);
+            }
+
+            if (saveMedicines()) {
+                renderMedicines();
+                medicineModal.hide();
+                this.reset();
+                selectedImage = "";
+
+                alert(
+                    idValue
+                        ? "Medicine updated successfully!"
+                        : "Medicine added successfully!"
+                );
+            }
+        });
+
+        // Delete Medicine
+        function deleteMedicine(id) {
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this medicine?"
+            );
+
+            if (!confirmDelete) return;
+
+            const oldMedicines = [...medicines];
+            medicines = medicines.filter(m => m.id !== id);
+
+            if (saveMedicines()) {
+                renderMedicines();
+                alert("Medicine deleted successfully!");
+            } else {
+                medicines = oldMedicines;
+                renderMedicines();
+            }
+        }
+
+        // Search and Filters
+        document.getElementById("searchInput").addEventListener("input", renderMedicines);
+        document.getElementById("categoryFilter").addEventListener("change", renderMedicines);
+        document.getElementById("stockFilter").addEventListener("change", renderMedicines);
+
+        // Sidebar Toggle
+        const menuToggle = document.getElementById("menuToggle");
+        const sidebar = document.getElementById("sidebar");
+
+        menuToggle.addEventListener("click", function() {
+            sidebar.classList.toggle("show");
+        });
+
+        // Close Sidebar on Outside Click
+        document.addEventListener("click", function(event) {
+            if (
+                window.innerWidth <= 991 &&
+                !sidebar.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                sidebar.classList.remove("show");
+            }
+        });
+
+        // Logout
+        function logout() {
+            const confirmLogout = confirm("Are you sure you want to logout?");
+
+            if (confirmLogout) {
+                window.location.href = "login.html";
+            }
+        }
+
+        document.getElementById("sidebarLogout").addEventListener("click", function(event) {
+            event.preventDefault();
+            logout();
+        });
+
+        document.getElementById("headerLogout").addEventListener("click", logout);
+
+        // Initialize
+        document.addEventListener("DOMContentLoaded", function() {
+            medicineModal = new bootstrap.Modal(
+                document.getElementById("medicineModal")
+            );
+
+            loadMedicines();
+        });
+    </script>
+
+</body>
+</html>
